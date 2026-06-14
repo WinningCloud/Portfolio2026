@@ -37,8 +37,8 @@ const Education = () => {
               )}
             </div>
             <div className="flex flex-col">
-              <h3 className="font-bold text-text-primary">{edu.institution}</h3>
-              <span className="text-[14px] text-text-muted mt-0.5">{edu.degree}</span>
+              <h3 className="font-pixelSoft font-bold text-xl tracking-wide text-text-primary">{edu.institution}</h3>
+              <span className="font-bold text-[14px] text-text-muted mt-0.5">{edu.degree}</span>
               {edu.score && (
                 <span className="text-[13px] text-text-secondary mt-1 flex items-center gap-1">
                   <span className={`w-1.5 h-1.5 rounded-full ${edu.colorScheme || 'bg-accent-blue'}`}></span>
@@ -48,8 +48,8 @@ const Education = () => {
             </div>
           </div>
           <div className="flex flex-col items-end">
-            <span className="text-[14px] text-text-secondary">{edu.startDate} - {edu.endDate}</span>
-            <span className="text-[12px] text-text-muted mt-1">{edu.duration}</span>
+            <span className="font-pixel tracking-wide text-[12px] text-text-secondary uppercase">{edu.startDate} - {edu.endDate}</span>
+            <span className="font-pixel tracking-wide text-[10px] text-text-muted mt-1 uppercase">{edu.duration}</span>
           </div>
         </div>
       ))}

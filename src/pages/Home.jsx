@@ -8,8 +8,23 @@ import Projects from '../components/Projects';
 import Contact from '../components/Contact';
 import BottomNav from '../components/BottomNav';
 import DevsiteButton from '../components/DevsiteButton';
+import { useNotification } from '../context/NotificationContext';
 
 function Home() {
+  const { triggerNotification } = useNotification();
+
+  React.useEffect(() => {
+    // Wait a bit before showing the achievement
+    const timer = setTimeout(() => {
+      triggerNotification({
+        heading: "Challenge Complete!",
+        headingColor: "#FF55FF",
+        subtext: "How Did We Get Here?",
+      });
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [triggerNotification]);
+
   return (
     <div className="min-h-screen relative pb-32">
       <main className="max-w-4xl mx-auto px-6 pt-24 space-y-32">

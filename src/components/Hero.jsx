@@ -7,15 +7,18 @@ const Hero = () => {
     <div className="flex flex-col gap-8 w-full">
       <div className="flex flex-col-reverse md:flex-row md:items-start justify-between gap-8 md:gap-12">
         <div className="w-full md:w-[70%]">
-          <motion.h1 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-5xl md:text-[72px] font-bold text-text-primary leading-tight flex items-center gap-4"
           >
-            Hi, I'm Farhan 👋
-          </motion.h1>
-          <motion.p 
+            {/* <span className="font-pixel tracking-widest uppercase text-[10px] md:text-xs text-text-muted block mb-3">Player 1 Ready //</span> */}
+            <h1 className="text-5xl md:text-[72px] font-bold font-pixelSoft text-text-primary leading-tight flex items-center gap-4">
+              Hi, I'm Farhan👋
+            </h1>
+            <h2 className="font-pixelSoft text-xl md:text-[26px] text-accent-blue mt-5 tracking-wide">Fullstack Web Developer</h2>
+          </motion.div>
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -24,21 +27,21 @@ const Hero = () => {
             Front-end obsessed Fullstack Dev crafting sleek UIs by day, mastering Software Architecture by night. Let's connect on <a href="https://www.linkedin.com/in/farhan6389/" target="_blank" rel="noopener noreferrer" className="text-accent-blue hover:underline">LinkedIn</a>.
           </motion.p>
         </div>
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.4 }}
           className="flex-shrink-0"
         >
           <div className="w-[120px] h-[120px] rounded-full overflow-hidden border border-white/20 bg-bg-card flex items-center justify-center">
-             <img src="/pfp.jpg" alt="Farhan Md"  style={{ objectPosition: 'top', height: '100%', width: '100%', objectFit: 'cover' , paddingTop: '6px', scale: 1.115, paddingRight: '6px' }} />
+            <img src="/pfp.jpg" alt="Farhan Md" style={{ objectPosition: 'top', height: '100%', width: '100%', objectFit: 'cover', paddingTop: '6px', scale: 1.115, paddingRight: '6px' }} />
           </div>
         </motion.div>
       </div>
 
       <GitHubGraph />
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}

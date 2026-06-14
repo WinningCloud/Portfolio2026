@@ -52,66 +52,60 @@ const Projects = () => {
               >
                 {/* Top Banner Image */}
                 <div className="w-full h-[180px] relative">
-                  <img 
-                    src={p.image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop'} 
-                    alt={p.name} 
-                    className="w-full h-full object-cover" 
+                  <img
+                    src={p.image || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop'}
+                    alt={p.name}
+                    className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1c1c1c] to-transparent opacity-40"></div>
                 </div>
 
                 {/* Content Container */}
                 <div className="p-6 flex flex-col relative flex-1">
-                  
-                  {/* Right aligned action button */}
-                  {p.website && (
-                    <div className="absolute top-5 right-6">
-                      <a 
-                        href={p.website} 
-                        target="_blank" 
-                        rel="noreferrer" 
-                        className="bg-[#8b5cf6] hover:bg-[#7c3aed] text-white text-[13px] font-bold px-4 py-2 rounded-full transition-colors shadow-md"
-                      >
-                        View Site
-                      </a>
-                    </div>
-                  )}
+
 
                   {/* Title */}
                   <div className="flex items-baseline gap-2 mt-1">
-                    <h3 className="text-2xl font-bold text-white">{p.name}</h3>
+                    <h3 className="font-pixelSoft text-2xl md:text-3xl font-bold text-white tracking-wide">{p.name}</h3>
                   </div>
 
                   {/* Tags / Badges row */}
-                  <div className="flex flex-wrap gap-4 text-[13px] text-gray-300 font-medium items-center mt-3">
+                  <div className="flex flex-wrap gap-3 font-pixel tracking-wider text-[10px] uppercase text-gray-300 items-center mt-3">
                     {p.tags.slice(0, 3).map((tag) => (
-                      <span key={tag} className="flex items-center gap-1.5">
+                      <span key={tag} className="flex items-center gap-1.5 border border-white/10 bg-black/50 px-2 py-1 rounded">
                         {tag}
                       </span>
                     ))}
                   </div>
 
                   {/* Role (Subtitle) */}
-                  <h4 className="text-white font-bold text-[15px] mt-5">{p.role}</h4>
+                  <h4 className="font-pixel text-accent-blue tracking-wide text-xs md:text-sm mt-5 uppercase">{p.role}</h4>
 
                   {/* Description */}
                   <p className="text-gray-400 text-[14px] leading-relaxed mt-2 whitespace-pre-line flex-1">
                     {p.description}
                   </p>
 
-                  {/* Footer Icons */}
-                  <div className="flex items-center gap-5 mt-6 text-gray-400">
+                  {/* Footer Buttons */}
+                  <div className="flex items-center gap-4 mt-6">
                     {p.source && (
-                      <a href={p.source} target="_blank" rel="noreferrer" className="hover:text-white transition-colors flex items-center gap-2">
-                        <FaGithub size={20} />
+                      <a
+                        href={p.source}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex-1 bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-pixel font-bold text-xs md:text-sm uppercase text-center py-3 border-2 border-black shadow-[4px_4px_0_#000] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0_#000] transition-all hover:text-yellow-500 hover:bg-[#baff29] hover:text-black"
+                      >
+                        Source Code
                       </a>
                     )}
                     {p.website && (
-                      <a href={p.website} target="_blank" rel="noreferrer" className="hover:text-white transition-colors flex items-center gap-1.5 text-sm font-medium">
-                        <Globe size={18} />
-                        <span className="truncate max-w-[150px]">
-                          {p.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                        </span>
+                      <a
+                        href={p.website}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex-1 bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-pixel font-bold text-xs md:text-sm uppercase text-center py-3 border-2 border-black shadow-[4px_4px_0_#000] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0_#000] transition-all hover:text-yellow-500 hover:bg-[#baff29] hover:text-black"
+                      >
+                        Website
                       </a>
                     )}
                   </div>
@@ -123,11 +117,11 @@ const Projects = () => {
       </div>
 
       {visibleCount < projectsList.length && (
-        <button 
+        <button
           onClick={handleViewMore}
           className="mt-4 flex flex-col items-center gap-2 text-gray-400 hover:text-white transition-colors group"
         >
-          <span className="text-sm font-medium tracking-wide uppercase">View More</span>
+          <span className="font-pixel text-xs tracking-wider uppercase">View More</span>
           <ChevronDown size={24} className="group-hover:translate-y-1 transition-transform" />
         </button>
       )}

@@ -17,10 +17,13 @@ export default {
         'accent-blue': '#3b82f6',
         'accent-green': '#22c55e',
         'accent-orange': '#f97316',
+        'nav-active': '#1d4ed8',
       },
       fontFamily: {
         heading: ['Space Grotesk', 'sans-serif'],
         body: ['Inter', 'sans-serif'],
+        pixel: ['Monocraft', 'monospace'],
+        pixelSoft: ['"Pixelify Sans"', 'sans-serif'],
       },
       backgroundImage: {
         'grid-pattern': 'linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)',

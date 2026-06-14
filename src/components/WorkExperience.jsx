@@ -40,16 +40,16 @@ const WorkExperience = () => {
               </div>
               <div className="flex flex-col">
                 <div className="flex items-center gap-2 group cursor-pointer" onClick={() => exp.link && window.open(exp.link, '_blank')}>
-                  <h3 className="font-bold text-text-primary group-hover:underline">{exp.company}</h3>
+                  <h3 className="font-pixelSoft font-bold text-xl tracking-wide text-text-primary group-hover:underline">{exp.company}</h3>
                   {exp.link && <ExternalLink size={14} className="text-text-muted group-hover:text-text-primary transition-colors" />}
                 </div>
-                <span className="text-[14px] text-text-muted mt-0.5">{exp.title}</span>
+                <span className="font-bold text-[14px] text-text-muted mt-0.5">{exp.title}</span>
                 {exp.note && <p className="text-[14px] text-text-secondary mt-2 max-w-[500px] leading-relaxed whitespace-pre-line">{exp.note}</p>}
               </div>
             </div>
             <div className="flex flex-col items-end flex-shrink-0 ml-4">
-              <span className="text-[14px] text-text-secondary">{exp.date}</span>
-              <span className="text-[12px] text-text-muted mt-1">{exp.duration}</span>
+              <span className="font-pixel tracking-wide text-[12px] text-text-secondary uppercase">{exp.date}</span>
+              <span className="font-pixel tracking-wide text-[10px] text-text-muted mt-1 uppercase">{exp.duration}</span>
             </div>
           </div>
         ))}
