@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 
 const NotificationContext = createContext();
 
@@ -8,7 +8,7 @@ export const useNotification = () => {
 
 export const NotificationProvider = ({ children }) => {
   const [history, setHistory] = useState([]);
-  const [activeNotification, setActiveNotification] = useState(null);
+  const [activeNotifications, setActiveNotifications] = useState([]);
 
   const triggerNotification = useCallback((notification) => {
     const newNotification = {
@@ -24,31 +24,41 @@ export const NotificationProvider = ({ children }) => {
     setHistory(prev => [newNotification, ...prev]);
 
     // Show as active toast
-    setActiveNotification(newNotification);
+    setActiveNotifications(prev => [...prev, newNotification]);
 
     // Auto dismiss toast after 5s
     setTimeout(() => {
-      setActiveNotification(current => {
-        if (current && current.id === newNotification.id) {
-          return null;
-        }
-        return current;
-      });
+      setActiveNotifications(current => current.filter(n => n.id !== newNotification.id));
     }, 5000);
   }, []);
 
-  const dismissActiveNotification = useCallback(() => {
-    setActiveNotification(null);
+  const dismissActiveNotification = useCallback((id) => {
+    setActiveNotifications(current => current.filter(n => n.id !== id));
   }, []);
 
   const clearHistory = useCallback(() => {
     setHistory([]);
   }, []);
 
+  // Time-based achievement: "Still here?"
+  useEffect(() => {
+    const thresholdSeconds = 40; // Configurable variable
+    const timer = setTimeout(() => {
+      triggerNotification({
+        heading: "Achievement made!",
+        headingColor: "#FFFF55", // Minecraft Yellow
+        subtext: "Still here?",
+        icon: <img src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.19.2/assets/minecraft/textures/item/spyglass.png" alt="Spyglass" className="w-10 h-10 drop-shadow-md object-contain" style={{ transform: 'rotate(45deg)', imageRendering: 'pixelated' }} />
+      });
+    }, thresholdSeconds * 1000);
+
+    return () => clearTimeout(timer);
+  }, [triggerNotification]);
+
   return (
     <NotificationContext.Provider value={{
       history,
-      activeNotification,
+      activeNotifications,
       triggerNotification,
       dismissActiveNotification,
       clearHistory

@@ -12,54 +12,57 @@ const FallbackBucket = () => (
 );
 
 const MinecraftNotification = () => {
-  const { activeNotification, dismissActiveNotification } = useNotification();
-  const [imgError, setImgError] = useState(false);
+  const { activeNotifications, dismissActiveNotification } = useNotification();
+  const [imgErrors, setImgErrors] = useState({});
 
   return (
-    <AnimatePresence>
-      {activeNotification && (
-        <motion.div
-          key="notification-toast"
-          initial={{ x: 300, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          exit={{ x: 300, opacity: 0 }}
-          transition={{ type: "spring", stiffness: 400, damping: 25 }}
-          className="fixed top-20 right-8 z-[100] flex items-center bg-[#212121] border-[3px] border-[#373737] rounded-md p-3 shadow-2xl min-w-[320px] gap-4 cursor-pointer"
-          onClick={dismissActiveNotification}
-        >
-          {/* Inner highlight border to mimic Minecraft's UI shading */}
-          <div className="absolute inset-0 border-[2px] border-[#555] rounded-sm pointer-events-none" />
-          
-          <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center pl-1 z-10">
-            {activeNotification.icon ? (
-              activeNotification.icon
-            ) : imgError ? (
-              <FallbackBucket />
-            ) : (
-              <img 
-                src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.19.2/assets/minecraft/textures/item/bucket.png" 
-                alt="Bucket" 
-                className="w-10 h-10 drop-shadow-md"
-                style={{ imageRendering: 'pixelated' }}
-                onError={() => setImgError(true)}
-              />
-            )}
-          </div>
-          
-          <div className="flex flex-col gap-1 z-10">
-            <h3 
-              className="font-pixel text-[13px] tracking-wide drop-shadow-[2px_2px_0_rgba(0,0,0,0.8)]" 
-              style={{ color: activeNotification.headingColor }}
-            >
-              {activeNotification.heading}
-            </h3>
-            <p className="font-pixel text-white text-[15px] tracking-wide drop-shadow-[2px_2px_0_rgba(0,0,0,0.8)]">
-              {activeNotification.subtext}
-            </p>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div className="fixed top-20 right-8 z-[100] flex flex-col gap-4 pointer-events-none">
+      <AnimatePresence>
+        {activeNotifications.map((notification) => (
+          <motion.div
+            layout
+            key={notification.id}
+            initial={{ x: 300, opacity: 0, scale: 1.1 }}
+            animate={{ x: 0, opacity: 1, scale: 1.1 }}
+            exit={{ x: 300, opacity: 0, scale: 1.1 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+            className="relative flex items-center bg-[#212121] border-[3px] border-[#373737] rounded-md p-3 shadow-2xl min-w-[320px] gap-4 cursor-pointer pointer-events-auto origin-top-right"
+            onClick={() => dismissActiveNotification(notification.id)}
+          >
+            {/* Inner highlight border to mimic Minecraft's UI shading */}
+            <div className="absolute inset-0 border-[2px] border-[#555] rounded-sm pointer-events-none" />
+            
+            <div className="flex-shrink-0 w-10 h-10 flex items-center justify-center pl-1 z-10">
+              {notification.icon ? (
+                notification.icon
+              ) : imgErrors[notification.id] ? (
+                <FallbackBucket />
+              ) : (
+                <img 
+                  src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.19.2/assets/minecraft/textures/item/bucket.png" 
+                  alt="Bucket" 
+                  className="w-10 h-10 drop-shadow-md"
+                  style={{ imageRendering: 'pixelated' }}
+                  onError={() => setImgErrors(prev => ({ ...prev, [notification.id]: true }))}
+                />
+              )}
+            </div>
+            
+            <div className="flex flex-col gap-1 z-10">
+              <h3 
+                className="font-pixel text-[13px] tracking-wide drop-shadow-[2px_2px_0_rgba(0,0,0,0.8)]" 
+                style={{ color: notification.headingColor }}
+              >
+                {notification.heading}
+              </h3>
+              <p className="font-pixel text-white text-[15px] tracking-wide drop-shadow-[2px_2px_0_rgba(0,0,0,0.8)]">
+                {notification.subtext}
+              </p>
+            </div>
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </div>
   );
 };
 

@@ -93,7 +93,7 @@ const Projects = () => {
                         href={p.source}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex-1 bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-pixel font-bold text-xs md:text-sm uppercase text-center py-3 border-2 border-black shadow-[4px_4px_0_#000] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0_#000] transition-all hover:text-yellow-500 hover:bg-[#baff29] hover:text-black"
+                        className="flex-1 bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-pixel font-bold text-xs md:text-sm uppercase text-center py-3 border-2 border-black shadow-[4px_4px_0_#000] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0_#000] transition-all hover:bg-[#baff29] hover:text-black"
                       >
                         Source Code
                       </a>
@@ -103,7 +103,7 @@ const Projects = () => {
                         href={p.website}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex-1 bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-pixel font-bold text-xs md:text-sm uppercase text-center py-3 border-2 border-black shadow-[4px_4px_0_#000] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0_#000] transition-all hover:text-yellow-500 hover:bg-[#baff29] hover:text-black"
+                        className="flex-1 bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-pixel font-bold text-xs md:text-sm uppercase text-center py-3 border-2 border-black shadow-[4px_4px_0_#000] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0_#000] transition-all  hover:bg-[#baff29] hover:text-black"
                       >
                         Website
                       </a>

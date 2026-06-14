@@ -9,8 +9,10 @@ import Contact from '../components/Contact';
 import BottomNav from '../components/BottomNav';
 import DevsiteButton from '../components/DevsiteButton';
 import { useNotification } from '../context/NotificationContext';
+import useAutoScroll from '../hooks/useAutoScroll';
 
 function Home() {
+  useAutoScroll(0.3); // Starts automatically, scrolls slowly
   const { triggerNotification } = useNotification();
 
   React.useEffect(() => {

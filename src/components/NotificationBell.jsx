@@ -26,11 +26,11 @@ const NotificationBell = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
+            initial={{ opacity: 0, y: -10, scale: 1.10 }}
+            animate={{ opacity: 1, y: 0, scale: 1.15 }}
+            exit={{ opacity: 0, y: -10, scale: 1.10 }}
             transition={{ duration: 0.15 }}
-            className="absolute top-full right-0 mt-3 w-80 bg-[#212121] border-[3px] border-[#373737] rounded-md shadow-2xl overflow-hidden"
+            className="absolute top-full right-0 mt-3 w-80 bg-[#212121] border-[3px] border-[#373737] rounded-md shadow-2xl overflow-hidden origin-top-right"
           >
             <div className="absolute inset-0 border-[2px] border-[#555] rounded-sm pointer-events-none" />
             

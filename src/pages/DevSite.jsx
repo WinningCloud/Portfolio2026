@@ -5,6 +5,7 @@ import ManageProjects from '../components/admin/ManageProjects';
 import ManageEducation from '../components/admin/ManageEducation';
 import ManageSkills from '../components/admin/ManageSkills';
 import ManageWork from '../components/admin/ManageWork';
+import ManageLifeInSquares from '../components/admin/ManageLifeInSquares';
 
 const API_URL = 'http://localhost:5000/api';
 
@@ -67,7 +68,7 @@ function DevSite() {
         </div>
 
         <div className="flex gap-4 mb-8">
-          {['projects', 'education', 'skills', 'work'].map(tab => (
+          {['projects', 'education', 'skills', 'work', 'life squares'].map(tab => (
             <button 
               key={tab} 
               onClick={() => setActiveTab(tab)}
@@ -84,6 +85,7 @@ function DevSite() {
           {activeTab === 'education' && <ManageEducation />}
           {activeTab === 'skills' && <ManageSkills />}
           {activeTab === 'work' && <ManageWork />}
+          {activeTab === 'life squares' && <ManageLifeInSquares />}
         </div>
       </div>
     </div>

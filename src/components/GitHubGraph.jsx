@@ -5,7 +5,7 @@ const GitHubGraph = () => {
   const [gridData, setGridData] = useState({ grid: [], months: [], total: 0 });
   const [loading, setLoading] = useState(true);
 
-  const levels = ['bg-[#1a1a1a]', 'bg-[#0e1a2e]', 'bg-[#1d3461]', 'bg-[#2563eb]', 'bg-[#3b82f6]', 'bg-[#93c5fd]'];
+  const levels = ['bg-[#161b22]', 'bg-[#0e4429]', 'bg-[#006d32]', 'bg-[#26a641]', 'bg-[#39d353]'];
 
   useEffect(() => {
     fetch('https://github-contributions-api.jogruber.de/v4/WinningCloud')
@@ -20,14 +20,14 @@ const GitHubGraph = () => {
 
         const grid = [];
         let total = 0;
-        
+
         const endDate = new Date();
         const startDate = new Date();
         startDate.setDate(endDate.getDate() - 363); // 364 days total (52 weeks)
 
         let col = [];
         let current = new Date(startDate);
-        
+
         for (let i = 0; i < 364; i++) {
           // Adjust for timezone differences by taking the local date parts properly, or use a basic string hack
           const dateStr = current.getFullYear() + '-' + String(current.getMonth() + 1).padStart(2, '0') + '-' + String(current.getDate()).padStart(2, '0');
@@ -36,13 +36,12 @@ const GitHubGraph = () => {
 
           let level = 0;
           if (count > 0) {
-            if (count >= 16) level = 5;
-            else if (count >= 11) level = 4;
-            else if (count >= 7) level = 3;
+            if (count >= 12) level = 4;
+            else if (count >= 8) level = 3;
             else if (count >= 4) level = 2;
             else level = 1;
           }
-          
+
           col.push(levels[level]);
           if (col.length === 7) {
             grid.push(col);
@@ -80,38 +79,38 @@ const GitHubGraph = () => {
   }
 
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.6, duration: 0.5 }}
       className="w-full mt-12 overflow-x-auto overflow-y-hidden pb-4 scrollbar-hide"
     >
-      <div className="min-w-max flex flex-col gap-2">
-        <div className="flex text-xs text-text-muted mb-1 ml-6 justify-between pr-4">
+      <div className="w-fit flex flex-col gap-2 mx-auto">
+        <div className="flex text-xs text-text-muted mb-1 ml-[20px] w-full justify-between pr-2">
           {months.map((m, i) => (
             <span key={i} className="flex-1 text-left">{m}</span>
           ))}
         </div>
         <div className="flex gap-[3px]">
-           {grid.map((col, colIdx) => (
-             <div key={colIdx} className="flex flex-col gap-[3px]">
-               {col.map((cellClass, rowIdx) => (
-                 <div
-                   key={rowIdx}
-                   className={`w-[10px] h-[10px] rounded-sm ${cellClass} transition-colors duration-300 hover:opacity-80`}
-                 />
-               ))}
-             </div>
-           ))}
+          {grid.map((col, colIdx) => (
+            <div key={colIdx} className="flex flex-col gap-[3px]">
+              {col.map((cellClass, rowIdx) => (
+                <div
+                  key={rowIdx}
+                  className={`w-[12px] h-[12px] rounded-sm ${cellClass} transition-colors duration-300 hover:opacity-80`}
+                />
+              ))}
+            </div>
+          ))}
         </div>
         <div className="flex justify-between items-center mt-2 text-xs text-text-muted">
           <span>{total} contributions in the last year</span>
           <div className="flex items-center gap-1">
             <span>Less</span>
             <div className="flex gap-[3px] mx-1">
-              <div className="w-[10px] h-[10px] rounded-sm bg-[#1a1a1a]" />
+              <div className="w-[12px] h-[12px] rounded-sm bg-[#161b22]" />
               {activeLevels.map((cls, i) => (
-                <div key={i} className={`w-[10px] h-[10px] rounded-sm ${cls}`} />
+                <div key={i} className={`w-[12px] h-[12px] rounded-sm ${cls}`} />
               ))}
             </div>
             <span>More</span>
